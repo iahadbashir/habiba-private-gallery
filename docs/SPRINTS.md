@@ -14,11 +14,13 @@ Completion checks: Lint passes, TypeScript checking passes, production build pas
 
 Objective: Define the static visual structure for the future administrator and client experiences.
 
-Deliverable: Static, non-functional screens or components that establish layout, tone, empty states, and responsive behavior without backend integration.
+Deliverable: Static, non-functional screens or components that establish layout, tone, empty states, route structure, reusable interface primitives, typed mock gallery data, admin workflow previews, client gallery previews, and access-state screens without backend integration.
 
 Explicitly excluded: Real authentication, persistent gallery records, uploads, private links, and device locking.
 
-Completion checks: Screens are accessible, responsive, honest about non-functional state, and contain no fake client data or invented claims.
+Completion checks: Screens are accessible, responsive, honest about non-functional state, contain no fake client data or invented claims, use no new dependencies, keep admin and gallery routes noindexed, pass lint, pass TypeScript checking, and pass production build.
+
+Sprint 1 prototype status: implemented as static UI only. It includes `/admin/login`, `/admin`, `/admin/galleries/new`, `/admin/galleries/[galleryId]`, and `/g/[token]`, with mock access previews at `/g/demo-token?state=blocked`, `/g/demo-token?state=expired`, `/g/demo-token?state=revoked`, and `/g/demo-token?state=unavailable`. No Sprint 2 or later backend work is complete.
 
 ## 3. Supabase Foundation
 

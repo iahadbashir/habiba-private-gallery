@@ -17,7 +17,7 @@ The application will help a salon administrator assemble a selected set of photo
 7. Reset the registered client device when needed.
 8. Revoke gallery access when needed.
 
-Authentication, uploads, gallery management, device registration, and revocation are planned for later sprints and are not implemented in Sprint 0.
+Authentication, uploads, persistent gallery management, device registration, and revocation are planned for later sprints and are not implemented in Sprint 1. Sprint 1 provides static interface previews only.
 
 ## Client Workflow
 
@@ -27,6 +27,18 @@ Authentication, uploads, gallery management, device registration, and revocation
 4. If opening from another device after registration, access is blocked until the administrator resets the registered device.
 
 The final client interface is planned as a clean, mobile-first vertical scrolling experience.
+
+## Sprint 1 Static Prototype
+
+Sprint 1 adds static routes for the administrator and client experiences:
+
+- `/admin/login`
+- `/admin`
+- `/admin/galleries/new`
+- `/admin/galleries/[galleryId]`
+- `/g/[token]`
+
+These routes use typed demonstration data only. They establish the product flow, visual direction, empty states, and access-state screens before authentication, Supabase, uploads, persistence, or device locking are connected.
 
 ## MVP Boundaries
 
@@ -48,6 +60,19 @@ A curated private gallery is a selected, manually ordered group of client photog
 - AI features.
 - SaaS tenant features.
 - Fake testimonials, statistics, or invented client information.
+
+## Remaining Unimplemented Behavior
+
+- Real authentication.
+- Supabase configuration.
+- Database persistence.
+- Private storage.
+- Real image uploads.
+- Real private-link generation.
+- Server-side access validation.
+- Device locking.
+- Revocation, archive, or delete persistence.
+- Real WhatsApp number configuration.
 
 ## Screenshot Limitation
 

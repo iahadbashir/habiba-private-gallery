@@ -20,8 +20,8 @@ export default function Home() {
               Private client gallery system
             </p>
             <p className="max-w-2xl text-base leading-7 text-neutral-600">
-              The administration and client experiences will be added in later
-              sprints.
+              Static administration and private client gallery previews are
+              available for Sprint 1 review.
             </p>
           </div>
         </section>
