@@ -2,6 +2,12 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+## Local development requirements
+
+- Node.js 22
+- pnpm version defined by the `packageManager` field
+- Run `nvm use` before installing or starting the application
+
 First, run the development server:
 
 ```bash
