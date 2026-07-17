@@ -1,8 +1,30 @@
-import { ActionLink, Button } from "@/components/ui/button";
-import { FormField, inputClasses } from "@/components/ui/form-field";
-import { PrototypeForm } from "@/components/admin/prototype-form";
+import { redirect } from "next/navigation";
+import { ActionLink } from "@/components/ui/button";
+import { LoginForm } from "@/components/admin/login-form";
+import { getSafeRedirectPath, isAuthorizedAdmin } from "@/lib/auth";
+import { getSupabaseConfigMessage, getSupabasePublicConfig } from "@/lib/env";
+import { createClient } from "@/lib/supabase/server";
 
-export default function AdminLoginPage() {
+export default async function AdminLoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
+  const { next } = await searchParams;
+  const nextPath = getSafeRedirectPath(next ?? null);
+  const isConfigured = Boolean(getSupabasePublicConfig());
+
+  if (isConfigured) {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (isAuthorizedAdmin(user)) {
+      redirect("/admin");
+    }
+  }
+
   return (
     <main className="flex min-h-dvh items-center bg-page px-5 py-12 text-primary">
       <section className="mx-auto w-full max-w-md rounded-lg border border-border bg-surface p-6 shadow-sm sm:p-8">
@@ -14,38 +36,15 @@ export default function AdminLoginPage() {
           Authorized administration area for preparing and managing private
           client galleries.
         </p>
-        <div className="mt-6 rounded-md border border-border bg-muted-surface p-4 text-sm text-muted">
-          Authentication will be connected in a later sprint.
-        </div>
-        <PrototypeForm>
-          <div className="mt-6 space-y-5">
-            <FormField id="email" label="Email address">
-              <input
-                autoComplete="email"
-                className={inputClasses}
-                id="email"
-                name="email"
-                placeholder="administrator@example.com"
-                type="email"
-              />
-            </FormField>
-            <FormField id="password" label="Password">
-              <input
-                autoComplete="current-password"
-                className={inputClasses}
-                id="password"
-                name="password"
-                type="password"
-              />
-            </FormField>
-            <Button type="submit" variant="primary">
-              Sign in
-            </Button>
+        {!isConfigured ? (
+          <div className="mt-6 rounded-md border border-[color:var(--warning-border)] bg-[color:var(--warning-surface)] p-4 text-sm leading-6 text-[color:var(--warning)]">
+            {getSupabaseConfigMessage()}
           </div>
-        </PrototypeForm>
+        ) : null}
+        <LoginForm isConfigured={isConfigured} nextPath={nextPath} />
         <p className="mt-6 text-sm leading-6 text-muted">
-          This area is for authorized administration only. No credentials are
-          checked in this static prototype.
+          This area is for authorized administration only. There is no public
+          signup, social login, or password recovery in this sprint.
         </p>
         <div className="mt-5">
           <ActionLink href="/" variant="quiet">

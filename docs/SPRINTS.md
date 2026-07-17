@@ -26,11 +26,13 @@ Sprint 1 prototype status: implemented as static UI only. It includes `/admin/lo
 
 Objective: Add the backend foundation for authentication, database records, private storage, and environment configuration.
 
-Deliverable: Supabase project wiring, server-side helpers, schema plan or migrations, private storage setup guidance, and secure environment documentation.
+Deliverable: Supabase project wiring, server-side helpers, schema migration, private storage setup guidance, protected admin routes, single-admin authentication, and secure environment documentation.
 
 Explicitly excluded: Full gallery management, production uploads, final device locking, and deployment.
 
 Completion checks: Secrets stay server-side, public environment variables contain no secrets, admin auth path is protected, and database/storage assumptions are documented.
+
+Sprint 2 status: complete when lint, TypeScript checking, and production build pass. Admin authentication is real, while gallery records remain mocked. Gallery CRUD, uploads, private-link access, and device locking are not complete.
 
 ## 4. Working Gallery Management
 

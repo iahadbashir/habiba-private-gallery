@@ -20,8 +20,8 @@ export default function Home() {
               Private client gallery system
             </p>
             <p className="max-w-2xl text-base leading-7 text-neutral-600">
-              Static administration and private client gallery previews are
-              available for Sprint 1 review.
+              Authentication foundation connected. Gallery records, uploads,
+              and private-link access remain staged for later sprints.
             </p>
           </div>
         </section>

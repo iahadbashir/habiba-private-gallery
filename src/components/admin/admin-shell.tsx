@@ -1,8 +1,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Button } from "@/components/ui/button";
+import { signOutAction } from "@/app/admin/actions";
 
-export function AdminShell({ children }: { children: ReactNode }) {
+export function AdminShell({
+  children,
+  administratorEmail,
+}: {
+  children: ReactNode;
+  administratorEmail: string | null;
+}) {
   return (
     <div className="min-h-dvh bg-page text-primary">
       <header className="border-b border-border bg-surface">
@@ -14,7 +20,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
             >
               Habiba Private Gallery
             </Link>
-            <p className="mt-1 text-sm text-muted">Static admin prototype</p>
+            <p className="mt-1 text-sm text-muted">
+              Authenticated admin area with mocked gallery records
+            </p>
           </div>
           <nav aria-label="Admin navigation" className="flex flex-wrap gap-2">
             <Link
@@ -24,9 +32,19 @@ export function AdminShell({ children }: { children: ReactNode }) {
               Galleries
             </Link>
             <span className="min-h-11 rounded-md border border-border px-4 py-2 text-sm text-muted">
-              Administrator
+              <span className="block font-medium text-primary">Administrator</span>
+              {administratorEmail ? (
+                <span className="block break-all">{administratorEmail}</span>
+              ) : null}
             </span>
-            <Button disabled>Sign out unavailable</Button>
+            <form action={signOutAction}>
+              <button
+                className="inline-flex min-h-11 items-center justify-center rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-primary transition hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                type="submit"
+              >
+                Sign out
+              </button>
+            </form>
           </nav>
         </div>
       </header>
