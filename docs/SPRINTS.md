@@ -1,0 +1,71 @@
+# Sprints
+
+## 1. Foundation
+
+Objective: Create the production-oriented repository and application foundation.
+
+Deliverable: A Next.js App Router project with TypeScript, Tailwind CSS, ESLint, pnpm, repository instructions, product documentation, security documentation, sprint roadmap, generic metadata, and a restrained project-status screen.
+
+Explicitly excluded: Authentication, Supabase, uploads, gallery management, device locking, admin routes, gallery routes, deployment, and the final interface.
+
+Completion checks: Lint passes, TypeScript checking passes, production build passes, strict mode is enabled, App Router is used, Tailwind renders, no secrets are committed, and no unnecessary dependencies are added.
+
+## 2. Static Product Interface
+
+Objective: Define the static visual structure for the future administrator and client experiences.
+
+Deliverable: Static, non-functional screens or components that establish layout, tone, empty states, and responsive behavior without backend integration.
+
+Explicitly excluded: Real authentication, persistent gallery records, uploads, private links, and device locking.
+
+Completion checks: Screens are accessible, responsive, honest about non-functional state, and contain no fake client data or invented claims.
+
+## 3. Supabase Foundation
+
+Objective: Add the backend foundation for authentication, database records, private storage, and environment configuration.
+
+Deliverable: Supabase project wiring, server-side helpers, schema plan or migrations, private storage setup guidance, and secure environment documentation.
+
+Explicitly excluded: Full gallery management, production uploads, final device locking, and deployment.
+
+Completion checks: Secrets stay server-side, public environment variables contain no secrets, admin auth path is protected, and database/storage assumptions are documented.
+
+## 4. Working Gallery Management
+
+Objective: Allow the administrator to create, view, update, revoke, and reset private gallery records.
+
+Deliverable: Authenticated admin workflows for gallery metadata, private token creation, revocation, and device reset state.
+
+Explicitly excluded: Photo upload and manual ordering unless explicitly included in this sprint's task.
+
+Completion checks: Server-side validation is in place, untrusted input is checked, private tokens are hashed at rest, and revoked galleries cannot be accessed.
+
+## 5. Photo Upload and Ordering
+
+Objective: Add private image upload and manual ordering for galleries.
+
+Deliverable: Admin upload flow, private storage writes, image ordering controls, and server-side image access rules.
+
+Explicitly excluded: Public storage, client names in storage paths, bulk social-gallery features, and AI processing.
+
+Completion checks: Images remain private, order persists correctly, uploads validate file type and size, and no real client photographs are committed.
+
+## 6. Private-Device Access
+
+Objective: Implement private-link access with first approved browser/device registration and blocking for other devices.
+
+Deliverable: Server-side gallery access validation, device registration state, returning-device access, alternate-device blocking, and administrator reset support.
+
+Explicitly excluded: Claims of perfect identity, biometric/device fingerprint certainty, and guaranteed screenshot prevention.
+
+Completion checks: First approved access is registered, returning access works, another device is blocked, reset allows a new approval path, and all checks run server-side.
+
+## 7. Hardening, Testing, and Deployment
+
+Objective: Prepare the MVP for production use.
+
+Deliverable: Focused tests, error handling, security review, deployment configuration, production build validation, and operational documentation.
+
+Explicitly excluded: New product scope beyond the private-gallery MVP.
+
+Completion checks: Lint, TypeScript, build, and relevant tests pass; deployment configuration is reviewed; private galleries use noindex; and unresolved risks are documented.
