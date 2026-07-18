@@ -1,6 +1,7 @@
 # Supabase Setup
 
-Use these steps to configure the Sprint 2 authentication foundation. Do not commit real credentials.
+Use these steps to configure the Supabase foundation. Do not commit real
+credentials.
 
 ## 1. Create Supabase Project
 
@@ -94,3 +95,18 @@ The application should redirect to `/admin/login`.
 Use the POST-based sign-out button in the admin shell.
 
 The application should clear the session and redirect to `/admin/login`.
+
+## 12. Current Sprint Boundaries
+
+Implemented gallery management uses `SUPABASE_SERVICE_ROLE_KEY` only on the
+server. The service-role key must not use a `NEXT_PUBLIC_` prefix.
+
+These remain unimplemented:
+
+- Photo uploads.
+- Real photo display.
+- Signed image URLs.
+- Photo ordering persistence.
+- Device registration and locking.
+- Browser-signal comparison.
+- Access logs.

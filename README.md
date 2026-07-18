@@ -10,7 +10,10 @@ Private client-gallery application for Habiba Salon.
 
 ## Supabase Requirement
 
-Sprint 2 connects real single-administrator authentication through Supabase Auth. Gallery records, uploads, private-link access, and device locking remain mocked or planned for later sprints.
+The current implementation connects real single-administrator authentication,
+Supabase-backed gallery records, and hashed private-link access. Photo uploads,
+real photo display, signed image URLs, device locking, and access logs remain
+planned for later sprints.
 
 Create a Supabase project before running authenticated admin routes locally.
 
@@ -31,7 +34,11 @@ SUPABASE_SERVICE_ROLE_KEY=
 ADMIN_EMAIL=
 ```
 
-The service-role key is reserved for server-only future setup tasks. Do not expose it through any `NEXT_PUBLIC_` variable. `ADMIN_EMAIL` is optional but recommended; when set, only that Supabase Auth email is allowed to access admin routes.
+The service-role key is required for server-only gallery CRUD and private-link
+lookup because application-table RLS does not expose browser policies. Do not
+expose it through any `NEXT_PUBLIC_` variable. `ADMIN_EMAIL` is optional but
+recommended; when set, only that Supabase Auth email is allowed to access admin
+routes.
 
 ## Administrator Setup
 
@@ -57,5 +64,16 @@ Useful checks:
 
 - `/admin/login` renders the admin sign-in form.
 - `/admin` redirects to `/admin/login` when signed out.
-- `/g/demo-token` remains publicly renderable as the static private-gallery preview.
+- Publishing or rotating a gallery shows the raw private link once.
+- `/g/[token]` hashes and validates private links server-side.
 - Signing out from the admin shell returns to `/admin/login`.
+
+## Still Unimplemented
+
+- Photo uploads.
+- Real photo display.
+- Signed image URLs.
+- Photo ordering persistence.
+- Device registration and locking.
+- Browser-signal comparison.
+- Access logs.

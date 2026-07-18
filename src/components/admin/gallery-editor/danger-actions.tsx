@@ -63,8 +63,9 @@ export function DangerActions({ gallery }: { gallery: AdminGallery }) {
   return (
     <div className="space-y-5">
       <p className="text-sm leading-6 text-muted">
-        Revoking and archiving invalidate gallery access by removing the stored
-        token hash. Deleting permanently removes the gallery record.
+        Revoking closes access while keeping the token hash so the old private
+        link can show the revoked state. Archiving removes the stored token hash.
+        Deleting permanently removes the gallery record.
       </p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {!isArchived ? (

@@ -1,10 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
-import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
-import {
-  requireSupabasePublicConfig,
-  requireSupabaseServiceRoleKey,
-} from "@/lib/env";
+import { requireSupabasePublicConfig } from "@/lib/env";
 
 export async function createClient() {
   const { url, anonKey } = requireSupabasePublicConfig();
@@ -24,18 +20,6 @@ export async function createClient() {
           // Server Components cannot always set cookies; middleware refreshes sessions.
         }
       },
-    },
-  });
-}
-
-export function createServiceRoleClient() {
-  const { url } = requireSupabasePublicConfig();
-  const serviceRoleKey = requireSupabaseServiceRoleKey();
-
-  return createSupabaseClient(url, serviceRoleKey, {
-    auth: {
-      autoRefreshToken: false,
-      persistSession: false,
     },
   });
 }

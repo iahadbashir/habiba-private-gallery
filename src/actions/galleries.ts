@@ -10,7 +10,7 @@ import {
   expiryChoiceSchema,
   parseGalleryFormData,
 } from "@/lib/galleries/validation";
-import { createServiceRoleClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import type { GalleryExpiryChoice, StoredGalleryStatus } from "@/types/gallery";
 
 type FieldErrors = {
@@ -328,7 +328,6 @@ export async function revokeGalleryAction(
     .from("galleries")
     .update({
       status: "revoked",
-      token_hash: null,
       expires_at: null,
     })
     .eq("id", galleryId);

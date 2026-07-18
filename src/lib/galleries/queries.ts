@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { requireAdminUser } from "@/lib/galleries/admin-auth";
 import { getEffectiveGalleryStatus } from "@/lib/galleries/status";
-import { createServiceRoleClient } from "@/lib/supabase/server";
+import { hashGalleryToken } from "@/lib/galleries/tokens";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import type { AdminGallery, StoredGalleryStatus } from "@/types/gallery";
 
 type GalleryRow = {
@@ -18,6 +19,25 @@ type GalleryRow = {
   created_at: string;
   updated_at: string;
 };
+
+type PublicGalleryRow = Pick<
+  GalleryRow,
+  "title" | "event_type" | "event_date" | "intro_message" | "status" | "expires_at"
+>;
+
+export type PublicGalleryAccessResult =
+  | {
+      state: "active";
+      gallery: {
+        title: string;
+        eventType: string | null;
+        eventDate: string | null;
+        introMessage: string | null;
+      };
+    }
+  | {
+      state: "expired" | "revoked" | "unavailable";
+    };
 
 function mapGallery(row: GalleryRow): AdminGallery {
   return {
@@ -80,4 +100,48 @@ export async function getAdminGallery(galleryId: string) {
   }
 
   return mapGallery(data as GalleryRow);
+}
+
+export async function getPublicGalleryByToken(
+  token: string,
+): Promise<PublicGalleryAccessResult> {
+  const tokenHash = await hashGalleryToken(token);
+  const supabase = createServiceRoleClient();
+  const { data, error } = await supabase
+    .from("galleries")
+    .select("title,event_type,event_date,intro_message,status,expires_at")
+    .eq("token_hash", tokenHash)
+    .maybeSingle();
+
+  if (error || !data) {
+    return { state: "unavailable" };
+  }
+
+  const row = data as PublicGalleryRow;
+  const effectiveStatus = getEffectiveGalleryStatus({
+    status: row.status,
+    expiresAt: row.expires_at,
+  });
+
+  if (effectiveStatus === "expired") {
+    return { state: "expired" };
+  }
+
+  if (row.status === "revoked") {
+    return { state: "revoked" };
+  }
+
+  if (row.status !== "active") {
+    return { state: "unavailable" };
+  }
+
+  return {
+    gallery: {
+      title: row.title,
+      eventType: row.event_type,
+      eventDate: row.event_date,
+      introMessage: row.intro_message,
+    },
+    state: "active",
+  };
 }

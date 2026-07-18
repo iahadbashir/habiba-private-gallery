@@ -17,7 +17,10 @@ The application will help a salon administrator assemble a selected set of photo
 7. Reset the registered client device when needed.
 8. Revoke gallery access when needed.
 
-Authentication and persistent gallery management are implemented for the administrator. Uploads, device registration, and final private-gallery photo viewing are planned for later sprints.
+Authentication and persistent gallery management are implemented for the
+administrator. Uploads, real photo display, signed image URLs, photo ordering
+persistence, device registration and locking, browser-signal comparison, and
+access logs are planned for later sprints.
 
 ## Client Workflow
 
@@ -63,11 +66,13 @@ A curated private gallery is a selected, manually ordered group of client photog
 
 ## Remaining Unimplemented Behavior
 
-- Private storage.
-- Real image uploads.
-- Final private-gallery photo viewing.
-- Device locking.
-- Device reset state.
+- Photo uploads.
+- Real photo display.
+- Signed image URLs.
+- Photo ordering persistence.
+- Device registration and locking.
+- Browser-signal comparison.
+- Access logs.
 - Real WhatsApp number configuration.
 
 ## Screenshot Limitation

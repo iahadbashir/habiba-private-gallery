@@ -1,6 +1,9 @@
 # Architecture
 
-Sprint 2 establishes Supabase authentication and the initial database/storage foundation on top of the static product interface. The components below describe what exists now and what remains planned for later sprints.
+The current Sprint 3 foundation establishes Supabase authentication, persistent
+gallery management, and hashed private-link access on top of the static product
+interface. The components below describe what exists now and what remains
+planned for later sprints.
 
 ## Present Foundation
 
@@ -24,12 +27,17 @@ Sprint 2 establishes Supabase authentication and the initial database/storage fo
 - Server-side single-admin checks before every gallery read and write.
 - Server-only service-role client for gallery table CRUD because application-table RLS has no permissive browser policies.
 - Private gallery token generation with Web Crypto, SHA-256 token hashes at rest, and one-time raw link display after publish or rotation.
+- `/g/[token]` hashes the token server-side and only renders public-safe active gallery metadata.
 
 ## Planned Later-Sprint Components
 
 - Vercel deployment.
 - Final private-gallery photo viewing.
+- Photo uploads and ordering persistence.
+- Signed image URL generation.
 - Device registration and reset flows.
+- Browser-signal comparison.
+- Access-log writes and review.
 - Short-lived image access instead of public image URLs.
 - No ORM in the initial MVP.
 - Configured Habiba Salon WhatsApp support number.
@@ -62,8 +70,10 @@ Middleware refreshes the Supabase session, protects admin routes, and avoids sta
 - `src/lib/supabase/client.ts` creates the browser client using only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 - `src/lib/supabase/server.ts` creates the server client and integrates with Next.js cookies.
 - `src/lib/supabase/middleware.ts` refreshes sessions, redirects unauthenticated admin access, and redirects authenticated administrators away from the login route.
+- `src/lib/supabase/service-role.ts` imports `server-only` and creates the service-role client using `SUPABASE_SERVICE_ROLE_KEY`.
 
-`SUPABASE_SERVICE_ROLE_KEY` is present only as a server-only setup variable for future tasks and is not used by browser code.
+`SUPABASE_SERVICE_ROLE_KEY` is server-only and is never exposed through a
+`NEXT_PUBLIC_` variable or imported by Client Components.
 
 ## Real Authentication And Gallery Management
 
@@ -76,6 +86,10 @@ The static interface uses a small set of local primitives: action buttons/links,
 ## Data and Access Direction
 
 The application stores only a hash of private gallery tokens. Raw private links are shown once after publishing or rotating and cannot be reconstructed from the database. Client names must not be used in storage paths or secret URLs.
+
+Revoked galleries keep the existing token hash so old private links can render a
+generic revoked state without exposing gallery metadata. Rotating, archiving,
+restoring to draft, and deleting invalidate prior private links.
 
 ## Planned Storage Use
 

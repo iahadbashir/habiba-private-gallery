@@ -30,7 +30,10 @@ Development and testing must avoid real client photographs, real client names, a
 
 ## Single Administrator
 
-Sprint 2 supports one administrator through Supabase Auth. The admin user is created manually in Supabase; there is no public registration route. When `ADMIN_EMAIL` is configured, the authenticated user email is compared server-side and non-matching users are signed out and denied admin access.
+The application supports one administrator through Supabase Auth. The admin user
+is created manually in Supabase; there is no public registration route. When
+`ADMIN_EMAIL` is configured, the authenticated user email is compared
+server-side and non-matching users are signed out and denied admin access.
 
 ## Environment Variable Boundaries
 
@@ -45,7 +48,10 @@ Supabase SSR middleware refreshes authentication sessions and writes updated coo
 
 ## RLS Posture
 
-The initial migration enables Row Level Security on all application tables. It does not create permissive public policies and does not allow anonymous reads of gallery metadata. Server-side CRUD policies for gallery management will be completed when persistent gallery management is implemented.
+The initial migration enables Row Level Security on all application tables. It
+does not create permissive public policies and does not allow anonymous reads of
+gallery metadata. Gallery CRUD and private-link lookup use the server-only
+service-role client after route-specific authorization or token validation.
 
 ## Private Storage
 
@@ -53,4 +59,18 @@ The planned `gallery-images` bucket is private. Object paths must not include cl
 
 ## Public Gallery Access
 
-The `/g/[token]` interface still does not implement final private-gallery photo viewing. Unknown tokens show an unavailable state instead of falling back to mock gallery content.
+The `/g/[token]` interface hashes the raw token server-side, selects only
+public-safe fields, and renders active gallery metadata without exposing
+`client_label`, gallery IDs, token hashes, raw tokens, or raw Supabase errors.
+Revoked, expired, archived, draft, and unknown galleries do not expose internal
+data. Unknown tokens show the generic unavailable state.
+
+## Still Unimplemented
+
+- Photo uploads.
+- Real photo display.
+- Signed image URLs.
+- Photo ordering persistence.
+- Device registration and locking.
+- Browser-signal comparison.
+- Access logs.

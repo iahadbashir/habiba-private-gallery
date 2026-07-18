@@ -38,13 +38,13 @@ Sprint 2 status: complete when lint, TypeScript checking, and production build p
 
 Objective: Allow the administrator to create, view, update, revoke, and reset private gallery records.
 
-Deliverable: Authenticated admin workflows for gallery metadata, private token creation, revocation, and device reset state.
+Deliverable: Authenticated admin workflows for gallery metadata, private token creation, link rotation, revocation, archive, restore-to-draft, delete, and public token validation.
 
-Explicitly excluded: Photo upload and manual ordering unless explicitly included in this sprint's task.
+Explicitly excluded: Photo uploads, real photo display, signed image URLs, photo ordering persistence, device registration and locking, browser-signal comparison, and access logs.
 
 Completion checks: Server-side validation is in place, untrusted input is checked, private tokens are hashed at rest, and revoked galleries cannot be accessed.
 
-Working gallery management status: admin gallery records are Supabase-backed. The administrator can view current galleries, create drafts, edit metadata, publish and rotate one-time private links, revoke access, archive records, restore archived records to draft, and delete records. Photo uploads, device reset state, and final private-gallery photo viewing remain outside this implementation.
+Working gallery management status: admin gallery records are Supabase-backed. The administrator can view current galleries, create drafts, edit metadata, publish and rotate one-time private links, revoke access, archive records, restore archived records to draft, and delete records. `/g/[token]` validates hashed tokens server-side and renders only active public-safe metadata. Photo uploads, real photo display, signed image URLs, photo ordering persistence, device registration and locking, browser-signal comparison, and access logs remain outside this implementation.
 
 ## 5. Photo Upload and Ordering
 
