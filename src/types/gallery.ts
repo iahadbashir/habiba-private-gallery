@@ -5,6 +5,10 @@ export type GalleryStatus =
   | "expired"
   | "archived";
 
+export type StoredGalleryStatus = Exclude<GalleryStatus, "expired">;
+
+export type GalleryExpiryChoice = "7-days" | "30-days" | "90-days" | "none";
+
 export type DeviceState = "unclaimed" | "registered" | "reset-required";
 
 export type GalleryPhoto = {
@@ -31,4 +35,20 @@ export type Gallery = {
   introduction: string;
   lastAccess: string;
   photos: GalleryPhoto[];
+};
+
+export type AdminGallery = {
+  id: string;
+  title: string;
+  clientLabel: string | null;
+  eventType: string | null;
+  eventDate: string | null;
+  introMessage: string | null;
+  status: StoredGalleryStatus;
+  effectiveStatus: GalleryStatus;
+  tokenHash: string | null;
+  expiresAt: string | null;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
 };

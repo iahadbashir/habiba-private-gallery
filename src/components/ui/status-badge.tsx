@@ -1,4 +1,4 @@
-import { galleryStatusLabels } from "@/data/mock-galleries";
+import { galleryStatusLabels } from "@/lib/galleries/status";
 import type { GalleryStatus } from "@/types/gallery";
 
 const statusClasses: Record<GalleryStatus, string> = {

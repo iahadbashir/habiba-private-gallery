@@ -32,6 +32,10 @@ export default async function PrivateGalleryPage({
 
   const gallery = getGalleryByToken(token);
 
+  if (!gallery) {
+    return <AccessState state="unavailable" />;
+  }
+
   return (
     <main className="min-h-dvh bg-page text-primary">
       <article className="mx-auto w-full max-w-3xl px-5 py-8 sm:px-6 sm:py-12">

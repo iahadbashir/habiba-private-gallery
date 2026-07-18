@@ -17,7 +17,7 @@ The application will help a salon administrator assemble a selected set of photo
 7. Reset the registered client device when needed.
 8. Revoke gallery access when needed.
 
-Authentication, uploads, persistent gallery management, device registration, and revocation are planned for later sprints and are not implemented in Sprint 1. Sprint 1 provides static interface previews only.
+Authentication and persistent gallery management are implemented for the administrator. Uploads, device registration, and final private-gallery photo viewing are planned for later sprints.
 
 ## Client Workflow
 
@@ -63,15 +63,11 @@ A curated private gallery is a selected, manually ordered group of client photog
 
 ## Remaining Unimplemented Behavior
 
-- Real authentication.
-- Supabase configuration.
-- Database persistence.
 - Private storage.
 - Real image uploads.
-- Real private-link generation.
-- Server-side access validation.
+- Final private-gallery photo viewing.
 - Device locking.
-- Revocation, archive, or delete persistence.
+- Device reset state.
 - Real WhatsApp number configuration.
 
 ## Screenshot Limitation

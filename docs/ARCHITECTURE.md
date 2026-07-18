@@ -11,8 +11,8 @@ Sprint 2 establishes Supabase authentication and the initial database/storage fo
 - pnpm.
 - `src` directory.
 - `@/*` import alias.
-- Static route structure for admin login, admin gallery dashboard, gallery creation, gallery editing, and private gallery viewing.
-- Typed mock gallery data in `src/data/mock-galleries.ts`.
+- Route structure for admin login, Supabase-backed gallery dashboard, gallery creation, gallery editing, and private gallery access-state screens.
+- Typed mock gallery data remains only for the static private-gallery preview route.
 - Small reusable UI primitives instead of a component library.
 - Query-parameter access-state previews for the private gallery route.
 - Supabase SSR browser, server, and middleware clients.
@@ -20,11 +20,16 @@ Sprint 2 establishes Supabase authentication and the initial database/storage fo
 - Middleware session refresh and admin route protection.
 - Initial SQL migration for planned gallery, photo, device, and access-log tables.
 - Private Supabase Storage bucket design for `gallery-images`.
+- Supabase-backed administrator gallery reads and writes using server actions.
+- Server-side single-admin checks before every gallery read and write.
+- Server-only service-role client for gallery table CRUD because application-table RLS has no permissive browser policies.
+- Private gallery token generation with Web Crypto, SHA-256 token hashes at rest, and one-time raw link display after publish or rotation.
 
 ## Planned Later-Sprint Components
 
 - Vercel deployment.
-- Server-side access validation for private gallery links.
+- Final private-gallery photo viewing.
+- Device registration and reset flows.
 - Short-lived image access instead of public image URLs.
 - No ORM in the initial MVP.
 - Configured Habiba Salon WhatsApp support number.
@@ -60,9 +65,9 @@ Middleware refreshes the Supabase session, protects admin routes, and avoids sta
 
 `SUPABASE_SERVICE_ROLE_KEY` is present only as a server-only setup variable for future tasks and is not used by browser code.
 
-## Real Authentication, Mocked Galleries
+## Real Authentication And Gallery Management
 
-Admin authentication is real in Sprint 2. Gallery records shown in the admin dashboard and editor are still typed mock data from `src/data/mock-galleries.ts`; gallery CRUD and uploads are not connected to Supabase yet.
+Admin authentication is real. Gallery records shown in the admin dashboard and editor are read from Supabase after verifying the current session belongs to the configured administrator. Gallery creation, metadata edits, publishing, link rotation, revocation, archive, restore-to-draft, and delete are implemented through server actions.
 
 ## Reusable UI Decisions
 
@@ -70,7 +75,7 @@ The static interface uses a small set of local primitives: action buttons/links,
 
 ## Data and Access Direction
 
-Later sprints should store only a hash of private gallery tokens, validate gallery access on the server, and keep images in private storage. Client names must not be used in storage paths or secret URLs.
+The application stores only a hash of private gallery tokens. Raw private links are shown once after publishing or rotating and cannot be reconstructed from the database. Client names must not be used in storage paths or secret URLs.
 
 ## Planned Storage Use
 

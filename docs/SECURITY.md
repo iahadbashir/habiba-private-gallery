@@ -18,7 +18,7 @@
 
 ## Token Handling
 
-Private gallery tokens should be generated with sufficient randomness and shown only when needed for client sharing. The database should store a hash of the token, not the raw token.
+Private gallery tokens are generated server-side with Web Crypto random bytes and shown only when needed for client sharing. The database stores a SHA-256 hash of the token, not the raw token. Because the raw token is not stored, the original private link cannot be recovered later; the administrator must rotate the link if it is lost.
 
 ## Image Access
 
@@ -53,4 +53,4 @@ The planned `gallery-images` bucket is private. Object paths must not include cl
 
 ## Public Gallery Access
 
-The `/g/[token]` interface remains a public static mock route in Sprint 2. Real private-token validation, device checks, and image access are intentionally unimplemented until later sprints.
+The `/g/[token]` interface still does not implement final private-gallery photo viewing. Unknown tokens show an unavailable state instead of falling back to mock gallery content.

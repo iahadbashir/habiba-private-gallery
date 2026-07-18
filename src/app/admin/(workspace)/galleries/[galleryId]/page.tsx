@@ -1,18 +1,21 @@
 import Link from "next/link";
-import { Button, ActionLink } from "@/components/ui/button";
-import { FormField, inputClasses } from "@/components/ui/form-field";
+import { AccessControls } from "@/components/admin/gallery-editor/access-controls";
+import { DangerActions } from "@/components/admin/gallery-editor/danger-actions";
+import { GalleryMetadataForm } from "@/components/admin/gallery-editor/gallery-metadata-form";
 import { SectionCard } from "@/components/ui/section-card";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { PhotoOrderList } from "@/components/admin/photo-order-list";
-import { deviceStateLabels, getMockGallery } from "@/data/mock-galleries";
+import { getAdminGallery } from "@/lib/galleries/queries";
+import { formatDate, formatExpiry } from "@/lib/galleries/status";
 
 export default async function GalleryEditorPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ galleryId: string }>;
+  searchParams: Promise<{ created?: string }>;
 }) {
-  const { galleryId } = await params;
-  const gallery = getMockGallery(galleryId);
+  const [{ galleryId }, query] = await Promise.all([params, searchParams]);
+  const gallery = await getAdminGallery(galleryId);
 
   return (
     <div className="space-y-6">
@@ -28,155 +31,68 @@ export default async function GalleryEditorPage({
             <h1 className="break-words text-3xl font-semibold tracking-normal text-primary">
               {gallery.title}
             </h1>
-            <StatusBadge status={gallery.status} />
+            <StatusBadge status={gallery.effectiveStatus} />
           </div>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-            Static gallery editor using demonstration content. Security actions
-            are not connected in this sprint.
+            Edit gallery metadata and manage the private access link. Photo
+            uploads and final client viewing are not implemented in this sprint.
           </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <ActionLink href={`/g/${gallery.token}`} variant="primary">
-            Preview gallery
-          </ActionLink>
-          <Button disabled>Publish prototype</Button>
-          <Button disabled>Copy private link prototype</Button>
-          <Button disabled>Reset device prototype</Button>
-          <Button disabled variant="danger">
-            Revoke prototype
-          </Button>
         </div>
       </div>
 
+      {query.created === "1" ? (
+        <p className="rounded-md border border-[color:var(--success-border)] bg-[color:var(--success-surface)] p-3 text-sm leading-6 text-[color:var(--success)]">
+          Draft gallery created.
+        </p>
+      ) : null}
+
       <SectionCard title="Gallery details">
-        <div className="grid gap-5 md:grid-cols-2">
-          <FormField id="edit-title" label="Title">
-            <input
-              className={inputClasses}
-              defaultValue={gallery.title}
-              id="edit-title"
-              type="text"
-            />
-          </FormField>
-          <FormField id="edit-client" label="Client label">
-            <input
-              className={inputClasses}
-              defaultValue={gallery.clientLabel ?? ""}
-              id="edit-client"
-              type="text"
-            />
-          </FormField>
-          <FormField id="edit-event-type" label="Event type">
-            <input
-              className={inputClasses}
-              defaultValue={gallery.eventType}
-              id="edit-event-type"
-              type="text"
-            />
-          </FormField>
-          <FormField id="edit-event-date" label="Event date">
-            <input
-              className={inputClasses}
-              defaultValue={gallery.eventDate ?? ""}
-              id="edit-event-date"
-              type="date"
-            />
-          </FormField>
-          <FormField id="edit-expiry" label="Expiry">
-            <input
-              className={inputClasses}
-              defaultValue={gallery.expiry}
-              id="edit-expiry"
-              type="text"
-            />
-          </FormField>
-          <FormField id="edit-introduction" label="Introduction message">
-            <textarea
-              className={`${inputClasses} min-h-28 resize-y`}
-              defaultValue={gallery.introduction}
-              id="edit-introduction"
-            />
-          </FormField>
-        </div>
+        <GalleryMetadataForm gallery={gallery} />
       </SectionCard>
 
       <SectionCard
-        description="Upload and storage will be connected later. This area previews the expected workflow without accepting files."
+        description="Uploads and image storage operations are intentionally outside this sprint."
         title="Photos"
       >
         <div className="rounded-lg border border-dashed border-border bg-muted-surface p-6 text-center">
-          <h2 className="text-base font-semibold text-primary">
-            Drag and drop photos
-          </h2>
+          <h2 className="text-base font-semibold text-primary">No photo uploads yet</h2>
           <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-muted">
-            JPEG or PNG images, up to 30 photos per gallery. Future uploads
-            should create web-optimized private images before client viewing.
+            This sprint manages gallery records and private links only. Uploading,
+            ordering, and signed image delivery remain planned for a later sprint.
           </p>
-          <div className="mt-4">
-            <Button disabled>Upload unavailable in prototype</Button>
-          </div>
-        </div>
-        <div className="mt-6">
-          <h3 className="mb-3 text-base font-semibold text-primary">
-            Ordered demonstration photos
-          </h3>
-          <PhotoOrderList photos={gallery.photos} />
         </div>
       </SectionCard>
 
       <SectionCard title="Access">
-        <dl className="grid gap-4 text-sm md:grid-cols-2">
+        <dl className="mb-5 grid gap-4 text-sm md:grid-cols-2">
           <div>
             <dt className="text-muted">Private-link state</dt>
             <dd className="mt-1 font-medium text-primary">
-              Mock token available after publishing
+              {gallery.tokenHash ? "Token hash stored" : "No active token hash"}
             </dd>
           </div>
           <div>
             <dt className="text-muted">Expiry</dt>
-            <dd className="mt-1 font-medium text-primary">{gallery.expiry}</dd>
+            <dd className="mt-1 font-medium text-primary">{formatExpiry(gallery)}</dd>
           </div>
           <div>
-            <dt className="text-muted">Registered device</dt>
+            <dt className="text-muted">Published</dt>
             <dd className="mt-1 font-medium text-primary">
-              {deviceStateLabels[gallery.deviceState]}
+              {formatDate(gallery.publishedAt)}
             </dd>
           </div>
           <div>
-            <dt className="text-muted">Last access</dt>
-            <dd className="mt-1 font-medium text-primary">{gallery.lastAccess}</dd>
+            <dt className="text-muted">Updated</dt>
+            <dd className="mt-1 font-medium text-primary">
+              {formatDate(gallery.updatedAt)}
+            </dd>
           </div>
         </dl>
-        <p className="mt-5 text-sm leading-6 text-muted">
-          In a later sprint, gallery access will be checked server-side and the
-          first approved browser/device will be registered for returning access.
-        </p>
-        <div className="mt-4">
-          <Button disabled>Reset device prototype</Button>
-        </div>
+        <AccessControls gallery={gallery} />
       </SectionCard>
 
-      <SectionCard
-        description="These actions are shown so the final workflow has a clear place for access closure and record cleanup."
-        title="Danger zone"
-      >
-        <div className="rounded-md border border-[color:var(--danger-border)] bg-[color:var(--danger-surface)] p-4">
-          <p className="text-sm leading-6 text-[color:var(--danger)]">
-            Destructive actions are not connected in this sprint and do not
-            change any data.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Button disabled variant="danger">
-              Revoke gallery prototype
-            </Button>
-            <Button disabled variant="danger">
-              Archive gallery prototype
-            </Button>
-            <Button disabled variant="danger">
-              Delete gallery prototype
-            </Button>
-          </div>
-        </div>
+      <SectionCard title="Danger zone">
+        <DangerActions gallery={gallery} />
       </SectionCard>
     </div>
   );

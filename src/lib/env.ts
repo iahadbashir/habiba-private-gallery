@@ -34,3 +34,15 @@ export function getSupabaseConfigMessage(): string {
 export function getConfiguredAdminEmail(): string | null {
   return process.env.ADMIN_EMAIL?.trim().toLowerCase() || null;
 }
+
+export function requireSupabaseServiceRoleKey(): string {
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!serviceRoleKey) {
+    throw new Error(
+      "Supabase service role is not configured. Set SUPABASE_SERVICE_ROLE_KEY in .env.local.",
+    );
+  }
+
+  return serviceRoleKey;
+}

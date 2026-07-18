@@ -1,17 +1,23 @@
 import { ActionLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { GalleryCard } from "@/components/admin/gallery-card";
-import { galleryStatuses, mockGalleries } from "@/data/mock-galleries";
+import { listAdminGalleries } from "@/lib/galleries/queries";
+import { storedGalleryStatuses } from "@/lib/galleries/status";
 
-export default function AdminDashboardPage() {
-  const activeCount = mockGalleries.filter(
-    (gallery) => gallery.status === "active",
+export default async function AdminDashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ deleted?: string; view?: string }>;
+}) {
+  const query = await searchParams;
+  const includeArchived = query.view === "archived";
+  const galleries = await listAdminGalleries({ includeArchived });
+  const activeCount = galleries.filter(
+    (gallery) => gallery.effectiveStatus === "active",
   ).length;
-  const draftCount = mockGalleries.filter(
-    (gallery) => gallery.status === "draft",
-  ).length;
-  const expiringCount = mockGalleries.filter((gallery) =>
-    gallery.expiry.toLowerCase().includes("30 days"),
+  const draftCount = galleries.filter((gallery) => gallery.status === "draft").length;
+  const expiredCount = galleries.filter(
+    (gallery) => gallery.effectiveStatus === "expired",
   ).length;
 
   return (
@@ -22,14 +28,20 @@ export default function AdminDashboardPage() {
             Galleries
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-            Static gallery management prototype for private client galleries.
-            Data shown here is demonstration content only.
+            Real private gallery records from Supabase. Archived galleries are
+            hidden from the main list by default.
           </p>
         </div>
         <ActionLink href="/admin/galleries/new" variant="primary">
           Create gallery
         </ActionLink>
       </div>
+
+      {query.deleted === "1" ? (
+        <p className="rounded-md border border-[color:var(--success-border)] bg-[color:var(--success-surface)] p-3 text-sm leading-6 text-[color:var(--success)]">
+          Gallery deleted.
+        </p>
+      ) : null}
 
       <section
         aria-label="Operational summary"
@@ -44,33 +56,27 @@ export default function AdminDashboardPage() {
           <p className="mt-1 text-2xl font-semibold text-primary">{draftCount}</p>
         </div>
         <div className="rounded-lg border border-border bg-surface p-4">
-          <p className="text-sm text-muted">Expiring soon</p>
+          <p className="text-sm text-muted">Expired</p>
           <p className="mt-1 text-2xl font-semibold text-primary">
-            {expiringCount}
+            {expiredCount}
           </p>
         </div>
       </section>
 
       <section aria-labelledby="filters-heading" className="space-y-3">
         <h2 id="filters-heading" className="text-base font-semibold text-primary">
-          Status filters
+          List view
         </h2>
         <div className="flex flex-wrap gap-2">
-          <button
-            className="min-h-11 rounded-md border border-accent bg-surface px-4 py-2 text-sm font-medium text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-            type="button"
+          <ActionLink href="/admin" variant={!includeArchived ? "primary" : "secondary"}>
+            Main list
+          </ActionLink>
+          <ActionLink
+            href="/admin?view=archived"
+            variant={includeArchived ? "primary" : "secondary"}
           >
-            All
-          </button>
-          {galleryStatuses.map((status) => (
-            <button
-              className="min-h-11 rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium capitalize text-primary hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-              key={status}
-              type="button"
-            >
-              {status}
-            </button>
-          ))}
+            Include archived
+          </ActionLink>
         </div>
       </section>
 
@@ -79,24 +85,24 @@ export default function AdminDashboardPage() {
           className="text-base font-semibold text-primary"
           id="gallery-list-heading"
         >
-          Demonstration galleries
+          {includeArchived ? "All galleries" : "Current galleries"}
         </h2>
-        {mockGalleries.length > 0 ? (
+        {galleries.length > 0 ? (
           <div className="grid gap-4">
-            {mockGalleries.map((gallery) => (
+            {galleries.map((gallery) => (
               <GalleryCard gallery={gallery} key={gallery.id} />
             ))}
           </div>
         ) : (
           <EmptyState
             title="No galleries yet"
-            message="Created galleries will appear here once persistence is added in a later sprint."
+            message="Create a draft gallery to start the private sharing workflow."
           />
         )}
-        <EmptyState
-          title="Empty state preview"
-          message="This static preview shows how the dashboard will behave before any galleries exist."
-        />
+        <p className="text-xs text-muted">
+          Supported record statuses: {storedGalleryStatuses.join(", ")}. Expired
+          is calculated from active galleries whose expiry date has passed.
+        </p>
       </section>
     </div>
   );

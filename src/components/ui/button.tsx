@@ -21,16 +21,19 @@ export function Button({
   variant = "secondary",
   type = "button",
   disabled,
+  onClick,
 }: {
   children: ReactNode;
   variant?: Variant;
   type?: "button" | "submit";
   disabled?: boolean;
+  onClick?: () => void;
 }) {
   return (
     <button
       className={`${baseClasses} ${variantClasses[variant]}`}
       disabled={disabled}
+      onClick={onClick}
       type={type}
     >
       {children}

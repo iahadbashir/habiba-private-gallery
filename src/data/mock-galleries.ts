@@ -137,6 +137,6 @@ export function getMockGallery(galleryId: string): Gallery {
   return mockGalleries.find((gallery) => gallery.id === galleryId) ?? mockGalleries[0];
 }
 
-export function getGalleryByToken(token: string): Gallery {
-  return mockGalleries.find((gallery) => gallery.token === token) ?? mockGalleries[0];
+export function getGalleryByToken(token: string): Gallery | undefined {
+  return mockGalleries.find((gallery) => gallery.token === token);
 }

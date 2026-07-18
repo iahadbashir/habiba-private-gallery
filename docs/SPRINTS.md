@@ -44,6 +44,8 @@ Explicitly excluded: Photo upload and manual ordering unless explicitly included
 
 Completion checks: Server-side validation is in place, untrusted input is checked, private tokens are hashed at rest, and revoked galleries cannot be accessed.
 
+Working gallery management status: admin gallery records are Supabase-backed. The administrator can view current galleries, create drafts, edit metadata, publish and rotate one-time private links, revoke access, archive records, restore archived records to draft, and delete records. Photo uploads, device reset state, and final private-gallery photo viewing remain outside this implementation.
+
 ## 5. Photo Upload and Ordering
 
 Objective: Add private image upload and manual ordering for galleries.
